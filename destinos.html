@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Destinos turísticos de Ecuador filtrados por región, con galería interactiva.">
+  <title>Ecuador Vivo | Destinos</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a href="index.html" class="brand">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Ecuador <strong>Vivo</strong></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="destinos.html" class="active" aria-current="page">Destinos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
+            <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero page-hero--destinos">
+      <div class="container">
+        <p class="eyebrow">Galería de destinos</p>
+        <h1>Lugares que tienes que conocer</h1>
+        <p>Filtra por región, busca por nombre y abre cada destino para verlo en grande. Marca con ♥ tus favoritos.</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-label="Lista de destinos">
+      <!-- Controles: filtros y búsqueda -->
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar por región">
+          <button class="chip is-active" data-filter="todos">Todos</button>
+          <button class="chip" data-filter="costa">Costa</button>
+          <button class="chip" data-filter="sierra">Sierra</button>
+          <button class="chip" data-filter="amazonia">Amazonía</button>
+          <button class="chip" data-filter="galapagos">Galápagos</button>
+          <button class="chip chip-fav" data-filter="favoritos">♥ Favoritos</button>
+        </div>
+        <label class="search">
+          <span class="sr-only">Buscar destino</span>
+          <input type="search" id="searchInput" placeholder="Buscar destino…" autocomplete="off">
+        </label>
+      </div>
+      <p class="results-count" id="resultsCount" aria-live="polite"></p>
+
+      <!-- Tarjetas de destinos -->
+      <div class="gallery" id="gallery">
+        <article class="dest-card" data-region="galapagos" data-id="galapagos" id="galapagos">
+          <figure>
+            <img src="img/galapagos.svg" alt="Tortuga gigante en Galápagos" loading="lazy">
+            <figcaption class="tag">Galápagos</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Isla Santa Cruz</h2>
+            <p>Hogar de la Estación Científica Charles Darwin y de las tortugas gigantes en estado silvestre.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dest-card" data-region="sierra" data-id="cotopaxi" id="sierra">
+          <figure>
+            <img src="img/cotopaxi.svg" alt="Volcán Cotopaxi" loading="lazy">
+            <figcaption class="tag">Sierra</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Parque Nacional Cotopaxi</h2>
+            <p>Uno de los volcanes activos más altos del mundo, con 5.897 metros, rodeado de páramo andino.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dest-card" data-region="amazonia" data-id="yasuni" id="amazonia">
+          <figure>
+            <img src="img/amazonia.svg" alt="Río en la selva amazónica" loading="lazy">
+            <figcaption class="tag">Amazonía</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Parque Nacional Yasuní</h2>
+            <p>Reserva de la biosfera considerada uno de los lugares con mayor biodiversidad del planeta.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dest-card" data-region="costa" data-id="montanita" id="costa">
+          <figure>
+            <img src="img/montanita.svg" alt="Atardecer en Montañita" loading="lazy">
+            <figcaption class="tag">Costa</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Montañita</h2>
+            <p>Pueblo playero de Santa Elena famoso por el surf, la música y sus atardeceres naranjas.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dest-card" data-region="sierra" data-id="quito">
+          <figure>
+            <img src="img/quito.svg" alt="Basílica del Voto Nacional en Quito" loading="lazy">
+            <figcaption class="tag">Sierra</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Centro Histórico de Quito</h2>
+            <p>Primer sitio declarado Patrimonio Cultural de la Humanidad por la UNESCO en 1978.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dest-card" data-region="sierra" data-id="banos">
+          <figure>
+            <img src="img/banos.svg" alt="Cascada en Baños de Agua Santa" loading="lazy">
+            <figcaption class="tag">Sierra</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Baños de Agua Santa</h2>
+            <p>La capital de la aventura: cascadas, puenting, aguas termales y el famoso columpio del fin del mundo.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dest-card" data-region="sierra" data-id="cuenca">
+          <figure>
+            <img src="img/cuenca.svg" alt="Cúpulas azules de la Catedral de Cuenca" loading="lazy">
+            <figcaption class="tag">Sierra</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Cuenca</h2>
+            <p>Ciudad patrimonial a orillas del río Tomebamba, conocida por las cúpulas azules de su Catedral Nueva.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dest-card" data-region="sierra" data-id="mitad">
+          <figure>
+            <img src="img/mitad-del-mundo.svg" alt="Monumento a la Mitad del Mundo" loading="lazy">
+            <figcaption class="tag">Sierra</figcaption>
+          </figure>
+          <div class="dest-body">
+            <h2>Mitad del Mundo</h2>
+            <p>Monumento en San Antonio de Pichincha donde puedes pararte con un pie en cada hemisferio.</p>
+            <div class="dest-actions">
+              <button class="btn btn-small open-lightbox">Ver en grande</button>
+              <button class="fav-btn" aria-pressed="false" aria-label="Agregar a favoritos">♥</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>No encontramos destinos con ese filtro. Prueba con otra región o búsqueda.</p>
+    </section>
+  </main>
+
+  <!-- ===== LIGHTBOX (VISOR DE IMÁGENES) ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImage" src="" alt="">
+      <figcaption>
+        <h2 id="lbTitle"></h2>
+        <p id="lbText"></p>
+        <span class="lb-counter" id="lbCounter"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <a href="index.html" class="brand"><img src="img/logo.svg" alt="" width="32" height="32"><span>Ecuador <strong>Vivo</strong></span></a>
+        <p>Proyecto académico del Primer Parcial de Desarrollo de Aplicaciones Web. Universidad de Guayaquil.</p>
+      </section>
+      <nav aria-label="Enlaces del pie de página">
+        <h3>Navegación</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="destinos.html">Destinos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <section>
+        <h3>Autor</h3>
+        <p>Alex Carrillo Villao<br>Carrera de Software · 6-7</p>
+      </section>
+    </div>
+    <p class="copy container">© <span id="year"></span> Ecuador Vivo · Ilustraciones originales del proyecto.</p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/destinos.js"></script>
+</body>
+</html>

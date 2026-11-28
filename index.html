@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ecuador Vivo: guía interactiva para descubrir la Costa, la Sierra, la Amazonía y Galápagos."
+    />
+    <title>Ecuador Vivo | Inicio</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <!-- ===== ENCABEZADO Y NAVEGACIÓN FIJA ===== -->
+    <header class="site-header">
+      <nav class="nav container" aria-label="Navegación principal">
+        <a href="index.html" class="brand">
+          <img src="img/logo.svg" alt="" width="36" height="36" />
+          <span>Ecuador <strong>Vivo</strong></span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li>
+            <a href="index.html" class="active" aria-current="page">Inicio</a>
+          </li>
+          <li><a href="destinos.html">Destinos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li>
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Cambiar a modo oscuro"
+              title="Cambiar tema"
+            >
+              <span class="icon-sun" aria-hidden="true">☀</span
+              ><span class="icon-moon" aria-hidden="true">☾</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ===== HÉROE CON SLIDESHOW ===== -->
+      <section class="hero" aria-label="Destinos destacados">
+        <div class="slideshow" id="slideshow">
+          <article class="slide is-active">
+            <img
+              src="img/galapagos.svg"
+              alt="Tortuga gigante frente al mar de Galápagos"
+            />
+            <div class="slide-caption container">
+              <p class="eyebrow">Región Insular</p>
+              <h1>Galápagos, el laboratorio vivo del planeta</h1>
+              <p>
+                Tortugas gigantes, lobos marinos y piqueros de patas azules a
+                pocos metros de ti.
+              </p>
+              <a href="destinos.html#galapagos" class="btn btn-primary"
+                >Explorar islas</a
+              >
+            </div>
+          </article>
+          <article class="slide">
+            <img
+              src="img/cotopaxi.svg"
+              alt="Volcán Cotopaxi nevado con llamas en el páramo"
+            />
+            <div class="slide-caption container">
+              <p class="eyebrow">Región Sierra</p>
+              <h2>La Avenida de los Volcanes</h2>
+              <p>
+                Recorre los Andes entre nevados, páramos y lagunas a más de
+                3.500 metros de altura.
+              </p>
+              <a href="destinos.html#sierra" class="btn btn-primary"
+                >Ver la Sierra</a
+              >
+            </div>
+          </article>
+          <article class="slide">
+            <img
+              src="img/amazonia.svg"
+              alt="Río amazónico rodeado de selva y un guacamayo"
+            />
+            <div class="slide-caption container">
+              <p class="eyebrow">Región Amazónica</p>
+              <h2>Amazonía: el pulmón verde</h2>
+              <p>
+                Navega ríos en canoa, escucha la selva y conoce comunidades
+                kichwa y shuar.
+              </p>
+              <a href="destinos.html#amazonia" class="btn btn-primary"
+                >Ver la Amazonía</a
+              >
+            </div>
+          </article>
+          <article class="slide">
+            <img
+              src="img/montanita.svg"
+              alt="Atardecer en la playa de Montañita con palmeras"
+            />
+            <div class="slide-caption container">
+              <p class="eyebrow">Región Costa</p>
+              <h2>Atardeceres del Pacífico</h2>
+              <p>
+                Playas para surfear, ceviche fresco y la Ruta del Spondylus de
+                norte a sur.
+              </p>
+              <a href="destinos.html#costa" class="btn btn-primary"
+                >Ver la Costa</a
+              >
+            </div>
+          </article>
+
+          <button
+            class="slide-btn prev"
+            id="slidePrev"
+            aria-label="Diapositiva anterior"
+          >
+            ‹
+          </button>
+          <button
+            class="slide-btn next"
+            id="slideNext"
+            aria-label="Diapositiva siguiente"
+          >
+            ›
+          </button>
+          <div
+            class="slide-dots"
+            id="slideDots"
+            role="tablist"
+            aria-label="Elegir diapositiva"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ===== LAS CUATRO REGIONES ===== -->
+      <section class="section container" id="regiones">
+        <header class="section-head reveal">
+          <p class="eyebrow">Un país, cuatro mundos</p>
+          <h2>
+            Desayuna en la Sierra, almuerza en la Costa y cena en la Amazonía
+          </h2>
+          <p>
+            Ecuador es uno de los países más biodiversos del mundo. En pocas
+            horas de viaje cambias de paisaje, clima y sabores.
+          </p>
+        </header>
+
+        <div class="regions-grid">
+          <article class="region-card reveal" style="--accent: #e07a3f">
+            <img
+              src="img/montanita.svg"
+              alt="Playa de la Costa ecuatoriana"
+              loading="lazy"
+            />
+            <div class="region-body">
+              <h3>Costa</h3>
+              <p>
+                Playas cálidas, manglares y la mejor gastronomía marina del
+                país.
+              </p>
+              <a href="destinos.html#costa">Descubrir →</a>
+            </div>
+          </article>
+          <article class="region-card reveal" style="--accent: #6f5f8a">
+            <img
+              src="img/cotopaxi.svg"
+              alt="Volcán de la Sierra ecuatoriana"
+              loading="lazy"
+            />
+            <div class="region-body">
+              <h3>Sierra</h3>
+              <p>Ciudades coloniales, mercados indígenas y volcanes nevados.</p>
+              <a href="destinos.html#sierra">Descubrir →</a>
+            </div>
+          </article>
+          <article class="region-card reveal" style="--accent: #2f7d55">
+            <img
+              src="img/amazonia.svg"
+              alt="Selva de la Amazonía ecuatoriana"
+              loading="lazy"
+            />
+            <div class="region-body">
+              <h3>Amazonía</h3>
+              <p>
+                Selva tropical, ríos caudalosos y una biodiversidad que no cabe
+                en un libro.
+              </p>
+              <a href="destinos.html#amazonia">Descubrir →</a>
+            </div>
+          </article>
+          <article class="region-card reveal" style="--accent: #1b8fa6">
+            <img src="img/galapagos.svg" alt="Islas Galápagos" loading="lazy" />
+            <div class="region-body">
+              <h3>Galápagos</h3>
+              <p>
+                Islas volcánicas donde Darwin inspiró la teoría de la evolución.
+              </p>
+              <a href="destinos.html#galapagos">Descubrir →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== CIFRAS ANIMADAS ===== -->
+      <section class="stats" aria-label="Ecuador en cifras">
+        <div class="container stats-grid">
+          <article class="stat reveal">
+            <p class="stat-number" data-target="1600">0</p>
+            <p class="stat-label">especies de aves registradas</p>
+          </article>
+          <article class="stat reveal">
+            <p class="stat-number" data-target="84">0</p>
+            <p class="stat-label">volcanes en su territorio</p>
+          </article>
+          <article class="stat reveal">
+            <p class="stat-number" data-target="14">0</p>
+            <p class="stat-label">nacionalidades indígenas</p>
+          </article>
+          <article class="stat reveal">
+            <p class="stat-number" data-target="4">0</p>
+            <p class="stat-label">regiones naturales</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== PREGUNTAS FRECUENTES (ACORDEÓN) ===== -->
+      <section class="section container faq" id="faq">
+        <header class="section-head reveal">
+          <p class="eyebrow">Antes de viajar</p>
+          <h2>Preguntas frecuentes</h2>
+        </header>
+
+        <div class="accordion" id="accordion">
+          <article class="acc-item">
+            <h3>
+              <button
+                class="acc-trigger"
+                aria-expanded="false"
+                aria-controls="acc1"
+                id="acc1-btn"
+              >
+                ¿Cuál es la mejor época para visitar Ecuador?<span
+                  class="acc-icon"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </h3>
+            <div
+              class="acc-panel"
+              id="acc1"
+              role="region"
+              aria-labelledby="acc1-btn"
+            >
+              <p>
+                Ecuador se puede visitar todo el año. En la Sierra, de junio a
+                septiembre hay menos lluvias; en la Costa, de diciembre a mayo
+                es temporada de sol y playa; y en Galápagos, de junio a
+                noviembre el mar es más fresco y hay más vida marina.
+              </p>
+            </div>
+          </article>
+          <article class="acc-item">
+            <h3>
+              <button
+                class="acc-trigger"
+                aria-expanded="false"
+                aria-controls="acc2"
+                id="acc2-btn"
+              >
+                ¿Qué moneda se usa?<span
+                  class="acc-icon"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </h3>
+            <div
+              class="acc-panel"
+              id="acc2"
+              role="region"
+              aria-labelledby="acc2-btn"
+            >
+              <p>
+                La moneda oficial es el dólar estadounidense desde el año 2000,
+                por lo que los visitantes de muchos países no necesitan cambiar
+                dinero.
+              </p>
+            </div>
+          </article>
+          <article class="acc-item">
+            <h3>
+              <button
+                class="acc-trigger"
+                aria-expanded="false"
+                aria-controls="acc3"
+                id="acc3-btn"
+              >
+                ¿Cómo afecta la altura en la Sierra?<span
+                  class="acc-icon"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </h3>
+            <div
+              class="acc-panel"
+              id="acc3"
+              role="region"
+              aria-labelledby="acc3-btn"
+            >
+              <p>
+                Ciudades como Quito están a unos 2.850 metros. Se recomienda
+                descansar el primer día, hidratarse bien y evitar esfuerzos
+                fuertes hasta adaptarse.
+              </p>
+            </div>
+          </article>
+          <article class="acc-item">
+            <h3>
+              <button
+                class="acc-trigger"
+                aria-expanded="false"
+                aria-controls="acc4"
+                id="acc4-btn"
+              >
+                ¿Se necesita un permiso especial para Galápagos?<span
+                  class="acc-icon"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </h3>
+            <div
+              class="acc-panel"
+              id="acc4"
+              role="region"
+              aria-labelledby="acc4-btn"
+            >
+              <p>
+                Sí. Para ingresar a Galápagos se debe obtener la Tarjeta de
+                Control de Tránsito en el aeropuerto de salida y pagar la tasa
+                de ingreso al Parque Nacional al llegar.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== LLAMADO A LA ACCIÓN ===== -->
+      <section class="cta">
+        <div class="container cta-inner reveal">
+          <div>
+            <h2>¿Listo para planificar tu ruta?</h2>
+            <p>
+              Cuéntanos qué región te interesa y te enviamos una propuesta de
+              viaje.
+            </p>
+          </div>
+          <a href="contacto.html" class="btn btn-light">Planificar mi viaje</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== PIE DE PÁGINA ===== -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <section>
+          <a href="index.html" class="brand"
+            ><img src="img/logo.svg" alt="" width="32" height="32" /><span
+              >Ecuador <strong>Vivo</strong></span
+            ></a
+          >
+          <p>
+            Proyecto académico del Primer Parcial de Desarrollo de Aplicaciones
+            Web. Universidad de Guayaquil.
+          </p>
+        </section>
+        <nav aria-label="Enlaces del pie de página">
+          <h3>Navegación</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="destinos.html">Destinos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+        <section>
+          <h3>Autor</h3>
+          <p>Alex Carrillo Villao<br />Carrera de Software · 6-7</p>
+        </section>
+      </div>
+      <p class="copy container">
+        © <span id="year"></span> Ecuador Vivo · Ilustraciones originales del
+        proyecto.
+      </p>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
